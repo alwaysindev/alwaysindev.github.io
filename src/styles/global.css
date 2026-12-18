@@ -620,9 +620,6 @@ a.card:hover {
   gap: 2rem;
   grid-template-columns: 2fr 1fr 1fr;
 }
-.footer-inner.con-servicios {
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-}
 .footer-inner h2 {
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -703,8 +700,7 @@ a.card:hover {
   .page-head {
     padding: 2.5rem 1rem 1rem;
   }
-  .footer-inner,
-  .footer-inner.con-servicios {
+  .footer-inner {
     grid-template-columns: 1fr;
   }
   .profile {

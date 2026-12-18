@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-youtube.jpg';
 import { BRAND, PERSON, PROFILES } from '../config/site';
-import { POWERBI, SERVICIOS } from '../data/servicios';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -10,11 +9,10 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const year = new Date().getFullYear();
 const en = lang === 'en';
-const servicios = [POWERBI, ...SERVICIOS];
 ---
 
 <footer class="site-footer">
-  <div class:list={['footer-inner', { 'con-servicios': !en }]}>
+  <div class="footer-inner">
     <div class="footer-about">
       <a href="/" class="brand">
         <Image src={logo} alt="" width={72} height={72} />
@@ -29,16 +27,6 @@ const servicios = [POWERBI, ...SERVICIOS];
         <a href="/sobre-mi/">{PERSON.shortName}</a> {en ? 'and' : 'y'} David Amorín.
       </p>
     </div>
-    {
-      !en && (
-        <div>
-          <h2>Servicios</h2>
-          <ul>
-            {servicios.map((x) => <li><a href={`/${x.slug}/`}>{x.corto}</a></li>)}
-          </ul>
-        </div>
-      )
-    }
     <div>
       <h2>{en ? 'Site' : 'Sitio'}</h2>
       <ul>
