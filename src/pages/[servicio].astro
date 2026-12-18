@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import '../styles/servicios.css';
 import Socios from '../components/Socios.astro';
+import Icon from '../components/Icon.astro';
+import BarraReserva from '../components/BarraReserva.astro';
 import { SERVICIOS, POWERBI, type Servicio } from '../data/servicios';
 
-// Landings de los servicios de alwaysInDEV (captación de David Amorín), con el mismo
-// diseño que /powerbi/. No aparecen en el menú: se enlazan entre ellas y desde /powerbi/.
-// Los textos están en src/data/servicios.ts.
+// Landings de los servicios de alwaysInDEV, con el mismo diseño que /powerbi/.
+// Se enlazan desde el menú «Servicios», el pie y entre ellas. Los textos están en src/data/servicios.ts.
 export function getStaticPaths() {
   return SERVICIOS.map((s) => ({ params: { servicio: s.slug }, props: { s } }));
 }
@@ -16,7 +17,7 @@ const mail = `mailto:dam@alwaysindev.es?subject=${encodeURIComponent(`Llamada ${
 const otros = [POWERBI, ...SERVICIOS].filter((x) => x.slug !== s.slug);
 ---
 
-<Base title={s.title} description={s.desc}>
+<Base title={s.title} description={s.desc} ogImage={`/og/${s.slug}.png`}>
   <div class="pbi">
   <section class="hero">
     <div class="wrap">
@@ -24,47 +25,52 @@ const otros = [POWERBI, ...SERVICIOS].filter((x) => x.slug !== s.slug);
         <span class="chip">{s.chip}</span>
         <h1>{s.h1[0]}<span class="grad">{s.h1[1]}</span></h1>
         <p class="lead">{s.lead}</p>
-        <a class="btn primary" href={mail} data-booking>Reservar llamada gratuita</a>
-        <a class="btn ghost second" href="#ejemplos">Ver ejemplos</a>
+        <div class="acciones">
+          <a class="btn primary" href={mail} data-booking>Reservar llamada gratuita</a>
+          <a class="btn ghost" href="#ejemplos">Ver ejemplos</a>
+        </div>
         <div class="stats">
           {s.stats.map(([b, t]) => <div><b>{b}</b><span>{t}</span></div>)}
         </div>
       </div>
-      <div class="mock-card" set:html={s.svg} />
+      <div class="mock">
+        <div class="mock-card" set:html={s.svg} />
+        <div class="flota" aria-hidden="true"><b>{s.flota[0]}</b><span>{s.flota[1]}</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="alt">
+  <section class="alt problema">
     <div class="wrap">
       <p class="eyebrow">El problema</p>
       <h2>{s.problema.titulo}</h2>
       <div class="cards">
-        {s.problema.items.map(([i, t, p]) => <div class="card"><span class="icon">{i}</span><h3>{t}</h3><p>{p}</p></div>)}
+        {s.problema.items.map(([i, t, p]) => <div class="card"><span class="icon"><Icon name={i} /></span><h3>{t}</h3><p>{p}</p></div>)}
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="solucion">
     <div class="wrap">
       <p class="eyebrow">La solución</p>
       <h2>{s.solucion.titulo}</h2>
       <div class="cards">
-        {s.solucion.items.map(([i, t, p]) => <div class="card"><span class="icon">{i}</span><h3>{t}</h3><p>{p}</p></div>)}
+        {s.solucion.items.map(([i, t, p]) => <div class="card"><span class="icon"><Icon name={i} /></span><h3>{t}</h3><p>{p}</p></div>)}
       </div>
     </div>
   </section>
 
-  <section class="alt" id="como-funciona">
+  <section class="alt pasos" id="como-funciona">
     <div class="wrap">
       <p class="eyebrow">Cómo funciona</p>
       <h2>Tres pasos, sin sorpresas</h2>
-      <div class="cards">
-        {s.pasos.map(([t, p], n) => <div class="card"><span class="step-n">{n + 1}</span><h3>{t}</h3><p>{p}</p></div>)}
-      </div>
+      <ol class="pasos-lista">
+        {s.pasos.map(([t, p], n) => <li><span class="step-n">{n + 1}</span><h3>{t}</h3><p>{p}</p></li>)}
+      </ol>
     </div>
   </section>
 
-  <section id="ejemplos">
+  <section class="ejemplos" id="ejemplos">
     <div class="wrap">
       <p class="eyebrow">Ejemplos</p>
       <h2>{s.ejemplos.titulo}</h2>
@@ -81,9 +87,11 @@ const otros = [POWERBI, ...SERVICIOS].filter((x) => x.slug !== s.slug);
       <div class="prices">
         {s.precios.map((p) => (
           <div class:list={['card', { featured: p.destacado }]}>
+            {p.destacado && <span class="pill">Lo más pedido</span>}
             <h3>{p.nombre}</h3>
             <div class="price">{p.precio} <small>{p.unidad}</small></div>
             <ul>{p.items.map((x) => <li>{x}</li>)}</ul>
+            {p.destacado && <a class="btn primary" href={mail} data-booking>Reservar llamada gratuita</a>}
           </div>
         ))}
       </div>
@@ -101,24 +109,29 @@ const otros = [POWERBI, ...SERVICIOS].filter((x) => x.slug !== s.slug);
     </div>
   </section>
 
-  <section class="cta">
+  <section class="cta" id="hablemos">
     <div class="wrap">
-      <p class="eyebrow">Hablemos</p>
-      <h2>{s.cta[0]}</h2>
-      <p class="lead">{s.cta[1]}</p>
-      <a class="btn primary" href={mail} data-booking>Reservar llamada gratuita</a>
+      <div class="cta-box">
+        <p class="eyebrow">Hablemos</p>
+        <h2>{s.cta[0]}</h2>
+        <p class="lead">{s.cta[1]}</p>
+        <a class="btn" href={mail} data-booking>Reservar llamada gratuita</a>
+        <p class="cta-nota">30 minutos · sin compromiso · te respondemos por email</p>
+      </div>
     </div>
   </section>
 
-  <section class="alt" id="servicios">
+  <section class="alt otros" id="servicios">
     <div class="wrap">
       <p class="eyebrow">Otros servicios</p>
       <h2>Y si necesitas algo más, también te ayudamos</h2>
       <div class="cards four">
-        {otros.map((x) => <a class="card" href={`/${x.slug}/`}><span class="icon">{x.icono}</span><h3>{x.corto}</h3><p>{x.tarjeta}</p></a>)}
+        {otros.map((x) => <a class="card" href={`/${x.slug}/`}><span class="icon"><Icon name={x.icono} /></span><h3>{x.corto}</h3><p>{x.tarjeta}</p></a>)}
       </div>
     </div>
   </section>
+
+  <BarraReserva href={mail} />
   </div>
 </Base>
 

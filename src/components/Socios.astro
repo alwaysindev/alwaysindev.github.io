@@ -1,5 +1,6 @@
 ---
 // Sección «Quién está detrás» de las landings de servicios: los dos socios de alwaysInDEV.
+// `foto`: ruta de una imagen cuadrada en /public (p. ej. /socios/david.jpg); si es null se ven las iniciales.
 // Va dentro de un contenedor .pbi (estilos en src/styles/servicios.css).
 interface Props {
   titulo: string;
@@ -18,12 +19,21 @@ const {
 } = Astro.props;
 
 const socios = [
-  { ini: 'DA', nombre: 'David Amorín García', rol: davidRol, texto: davidTexto },
+  {
+    ini: 'DA',
+    nombre: 'David Amorín García',
+    rol: davidRol,
+    texto: davidTexto,
+    insignias: ['Certificado por Microsoft', 'Certificado por Databricks', 'Consultoría de datos'],
+    foto: null as string | null,
+  },
   {
     ini: 'AC',
     nombre: 'Alejandro Cárabe',
     rol: 'Ingeniero de inteligencia artificial y científico de datos',
     texto: 'Desde 2023 desarrolla proyectos de inteligencia artificial y análisis de datos para grandes empresas, y es profesor de ciencia de datos e IA en escuelas y programas de formación. Crea los vídeos y contenidos de alwaysInDEV.',
+    insignias: ['Profesor de ciencia de datos e IA', 'Canal alwaysInDEV'],
+    foto: null as string | null,
     enlace: '/sobre-mi/',
   },
 ];
@@ -38,12 +48,13 @@ const socios = [
       {socios.map((s) => (
         <div class="card">
           <div class="socio">
-            <div class="avatar">{s.ini}</div>
+            <div class="avatar">{s.foto ? <img src={s.foto} alt={s.nombre} width="72" height="72" loading="lazy" /> : s.ini}</div>
             <div>
               <h3>{s.nombre}</h3>
               <p class="rol">{s.rol}</p>
             </div>
           </div>
+          <ul class="insignias">{s.insignias.map((i) => <li>{i}</li>)}</ul>
           <p>{s.texto}</p>
           {s.enlace && <p class="mas"><a href={s.enlace}>Más sobre Alejandro</a></p>}
         </div>

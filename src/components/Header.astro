@@ -9,6 +9,7 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const path = Astro.url.pathname;
 const LABELS: Record<string, string> = {
+  servicios: 'Servicios',
   contenido: 'Contenido',
   formacion: 'Formación',
   charlas: 'Charlas',
@@ -24,10 +25,13 @@ const LABELS: Record<string, string> = {
       <Image src={logo} alt="" width={72} height={72} loading="eager" />
       alwaysInDEV
     </a>
-    <nav aria-label={lang === 'en' ? 'Main' : 'Principal'}>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label={lang === 'en' ? 'Menu' : 'Menú'}>
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
       <ul class="nav-links">
         {
-          NAV.map((item) => (
+          NAV.filter((item) => lang === 'es' || item.label !== 'servicios').map((item) => (
             <li>
               <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
                 {LABELS[item.label] ?? item.label}
@@ -50,3 +54,16 @@ const LABELS: Record<string, string> = {
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  {
+    const h = document.querySelector('.site-nav'), b = h && h.querySelector('.nav-toggle');
+    if (b) {
+      b.addEventListener('click', () => {
+        const open = h.classList.toggle('open');
+        b.setAttribute('aria-expanded', String(open));
+      });
+      h.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => { h.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }));
+    }
+  }
+</script>

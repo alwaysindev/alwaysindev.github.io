@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/servicios.css';
+import Icon from '../components/Icon.astro';
+import { SERVICIOS, POWERBI } from '../data/servicios';
+
+// Índice de los servicios de alwaysInDEV (enlazado desde el menú «Servicios» y el pie).
+const lista = [
+  { ...POWERBI, desde: 'Desde 1.500 €' },
+  ...SERVICIOS.map((s) => {
+    const p = s.precios.find((x) => x.destacado) ?? s.precios[0];
+    return { ...s, desde: p.unidad.startsWith('/') ? `${p.precio} ${p.unidad}` : p.precio };
+  }),
+];
+const mail = 'mailto:dam@alwaysindev.es?subject=Servicios%20alwaysInDEV';
+---
+
+<Base
+  title="Servicios de datos, IA y marketing para empresas"
+  description="Paneles en Power BI, automatización, inteligencia artificial, previsiones, SEO, marketing, vídeo, webs y formación para empresas, con precio claro desde el principio."
+>
+  <div class="pbi">
+    <section class="hero">
+      <div class="wrap" style="display:block">
+        <span class="chip">Datos · Inteligencia artificial · Marketing · Web</span>
+        <h1>Servicios para que tu empresa <span class="grad">trabaje con datos.</span></h1>
+        <p class="lead">Desde un panel con tus cifras hasta tu web o tus vídeos. Cada servicio tiene un precio claro desde el principio y una llamada inicial gratuita de 30 minutos.</p>
+        <div class="serv-grid">
+          {lista.map((x) => (
+            <a class="card" href={`/${x.slug}/`}>
+              <span class="icon"><Icon name={x.icono} /></span>
+              <h3>{x.corto}</h3>
+              <p>{x.tarjeta}</p>
+              <span class="desde">{x.desde} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="hablemos">
+      <div class="wrap">
+        <div class="cta-box">
+          <p class="eyebrow">Hablemos</p>
+          <h2>¿No sabes por dónde empezar?</h2>
+          <p class="lead">Cuéntanos qué te preocupa en 30 minutos y te decimos qué servicio encaja y cuánto costaría.</p>
+          <a class="btn" href={mail} data-booking>Reservar llamada gratuita</a>
+          <p class="cta-nota">30 minutos · sin compromiso · te respondemos por email</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script is:inline>
+  // Pega aquí tu enlace de reservas de Google Calendar y todos los botones lo usarán.
+  const BOOKING_URL = "";
+  if (BOOKING_URL) document.querySelectorAll("[data-booking]").forEach(a => { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
+</script>
