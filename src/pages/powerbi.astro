@@ -3,15 +3,18 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import '../styles/servicios.css';
 import Socios from '../components/Socios.astro';
+import Icon from '../components/Icon.astro';
+import BarraReserva from '../components/BarraReserva.astro';
 import ventas from '../assets/powerbi/ventas.png';
 import rentabilidad from '../assets/powerbi/rentabilidad.png';
 import stock from '../assets/powerbi/stock.png';
 
 // Landing del servicio de paneles en Power BI (campaña de captación de David Amorín).
-// No aparece en el menú: se enlaza desde los emails y desde Apollo.
+// Se enlaza desde el menú «Servicios», los emails y Apollo.
 ---
 
 <Base
+  ogImage="/og/powerbi.png"
   title="Panel de ventas, margen y stock en Power BI"
   description="Convertimos los datos de tu programa de gestión y tus Excel en un panel con tus ventas, márgenes y stock, siempre al día. Para fabricantes y distribuidores."
 >
@@ -23,18 +26,21 @@ import stock from '../assets/powerbi/stock.png';
         <span class="chip">Ventas · Márgenes · Stock · Con Power BI de Microsoft</span>
         <h1>Tus datos ya los tienes. <span class="grad">Ahora toca entenderlos.</span></h1>
         <p class="lead">Juntamos lo que ya tienes en tu programa de gestión y en tus Excel en un único panel, fácil de leer y que se actualiza solo. Antes de empezar te decimos qué incluye, cuánto cuesta y cuándo lo tendrás. Para fabricantes y distribuidores de 20 a 200 empleados.</p>
-        <a class="btn primary" href="mailto:dam@alwaysindev.es?subject=Diagn%C3%B3stico%20Power%20BI" data-booking>Reservar diagnóstico gratuito</a>
-        <a class="btn ghost second" href="#demo">Ver un ejemplo</a>
+        <div class="acciones">
+          <a class="btn primary" href="mailto:dam@alwaysindev.es?subject=Diagn%C3%B3stico%20Power%20BI" data-booking>Reservar diagnóstico gratuito</a>
+          <a class="btn ghost" href="#ejemplo">Ver un ejemplo</a>
+        </div>
         <div class="stats">
-          <div><b>Semanas</b><span>no meses</span></div>
+          <div><b>0 €</b><span>diagnóstico de 30 min</span></div>
+          <div><b>Desde 1.500 €</b><span>panel completo</span></div>
           <div><b>3 páginas</b><span>ventas, margen y stock</span></div>
-          <div><b>0 €</b><span>diagnóstico inicial</span></div>
         </div>
       </div>
-      <div class="mock-card">
+      <div class="mock">
+        <div class="mock-card">
         <!-- Dibujo ilustrativo; las capturas reales están en img/ -->
         <svg viewBox="0 0 520 330" role="img" aria-label="Ejemplo de panel de ventas frente a objetivo">
-          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#9b3fb8"/><stop offset="1" stop-color="#e3175f"/></linearGradient></defs>
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8b4fb0"/><stop offset="1" stop-color="#e50055"/></linearGradient></defs>
           <text x="4" y="22" font-family="Space Grotesk Variable, Space Grotesk, sans-serif" font-size="17" font-weight="700" fill="#17121c">Ventas vs objetivo · 2026</text>
           <g font-family="Inter Variable, Inter, sans-serif" font-size="12" fill="#5d5566">
             <rect x="4" y="40" width="160" height="70" rx="12" fill="#f5f1f6"/>
@@ -52,54 +58,57 @@ import stock from '../assets/powerbi/stock.png';
             <rect x="394" y="150" width="34" height="150" rx="6"/><rect x="456" y="178" width="34" height="122" rx="6" opacity="0.35"/>
           </g>
           <polyline points="39,206 101,198 163,194 225,176 287,163 349,148 411,154 473,168" fill="none" stroke="#17121c" stroke-width="2" stroke-dasharray="5 5"/>
-          <text x="4" y="322" font-family="Inter Variable, Inter, sans-serif" font-size="11" fill="#5d5566">Datos de ejemplo · línea discontinua = objetivo</text>
+          <text x="4" y="322" font-family="Inter Variable, Inter, sans-serif" font-size="13" fill="#5d5566">Datos de ejemplo · línea discontinua = objetivo</text>
         </svg>
+        </div>
+        <div class="flota" aria-hidden="true"><b>+6,4 %</b><span>ventas frente al año anterior</span></div>
       </div>
     </div>
   </section>
 
   <!-- 2. El problema -->
-  <section class="alt">
+  <section class="alt problema">
     <div class="wrap">
       <p class="eyebrow">El problema</p>
       <h2>Tienes los datos. Lo que no tienes es tiempo para mirarlos.</h2>
       <div class="cards">
-        <div class="card"><span class="icon">⏳</span><h3>Cifras que llegan tarde</h3><p>La información está en el programa de facturación, pero el informe llega días después y cada departamento tiene su propia versión.</p></div>
-        <div class="card"><span class="icon">📋</span><h3>Horas de copiar y pegar</h3><p>Alguien pierde varias horas cada semana sacando datos y cuadrando hojas de cálculo.</p></div>
-        <div class="card"><span class="icon">❓</span><h3>Preguntas sin respuesta</h3><p>¿Qué cliente o qué producto deja margen de verdad? Saberlo cuesta días, no segundos.</p></div>
+        <div class="card"><span class="icon"><Icon name="hourglass" /></span><h3>Cifras que llegan tarde</h3><p>La información está en el programa de facturación, pero el informe llega días después y cada departamento tiene su propia versión.</p></div>
+        <div class="card"><span class="icon"><Icon name="clipboard-copy" /></span><h3>Horas de copiar y pegar</h3><p>Alguien pierde varias horas cada semana sacando datos y cuadrando hojas de cálculo.</p></div>
+        <div class="card"><span class="icon"><Icon name="circle-help" /></span><h3>Preguntas sin respuesta</h3><p>¿Qué cliente o qué producto deja margen de verdad? Saberlo cuesta días, no segundos.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 3. La solución -->
-  <section>
+  <section class="solucion">
     <div class="wrap">
       <p class="eyebrow">La solución</p>
       <h2>Las cifras que miras cada semana, en una sola pantalla y siempre al día</h2>
       <div class="cards">
-        <div class="card"><span class="icon">🎯</span><h3>Ventas frente a objetivo</h3><p>Por zona, comercial y canal, y comparadas con el año anterior.</p></div>
-        <div class="card"><span class="icon">💶</span><h3>Margen real</h3><p>Lo que de verdad ganas con cada cliente y cada producto, después de descuentos y devoluciones.</p></div>
-        <div class="card"><span class="icon">📦</span><h3>Stock bajo control</h3><p>Cuánto stock tienes, cuánto dinero hay parado en el almacén y qué productos están a punto de agotarse.</p></div>
+        <div class="card"><span class="icon"><Icon name="target" /></span><h3>Ventas frente a objetivo</h3><p>Por zona, comercial y canal, y comparadas con el año anterior.</p></div>
+        <div class="card"><span class="icon"><Icon name="euro" /></span><h3>Margen real</h3><p>Lo que de verdad ganas con cada cliente y cada producto, después de descuentos y devoluciones.</p></div>
+        <div class="card"><span class="icon"><Icon name="package" /></span><h3>Stock bajo control</h3><p>Cuánto stock tienes, cuánto dinero hay parado en el almacén y qué productos están a punto de agotarse.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 4. Cómo funciona -->
-  <section class="alt" id="como-funciona">
+  <section class="alt pasos" id="como-funciona">
     <div class="wrap">
       <p class="eyebrow">Cómo funciona</p>
       <h2>Tres pasos, sin sorpresas</h2>
-      <div class="cards">
-        <div class="card"><span class="step-n">1</span><h3>Diagnóstico gratuito</h3><p>30 minutos para ver tus datos y qué necesitas controlar. Sales con alcance, plazo y precio por escrito.</p></div>
-        <div class="card"><span class="step-n">2</span><h3>Construcción</h3><p>Nos encargamos de toda la parte técnica: recogemos tus datos y montamos el panel, con una revisión contigo a mitad de camino.</p></div>
-        <div class="card"><span class="step-n">3</span><h3>Entrega y formación</h3><p>Listo para usar desde el ordenador o el móvil, con 1 hora de formación para tu equipo.</p></div>
-      </div>
+      <ol class="pasos-lista">
+        <li><span class="step-n">1</span><h3>Diagnóstico gratuito</h3><p>30 minutos para ver tus datos y qué necesitas controlar. Sales con alcance, plazo y precio por escrito.</p></li>
+        <li><span class="step-n">2</span><h3>Construcción</h3><p>Nos encargamos de toda la parte técnica: recogemos tus datos y montamos el panel, con una revisión contigo a mitad de camino.</p></li>
+        <li><span class="step-n">3</span><h3>Entrega y formación</h3><p>Listo para usar desde el ordenador o el móvil, con 1 hora de formación para tu equipo.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- 5. Demo -->
-  <section id="demo">
+  <!-- 5. Ejemplo -->
+  <section class="ejemplos" id="ejemplo">
     <div class="wrap">
+      <p class="eyebrow">Ejemplo</p>
       <h2>Así se ve con los datos de un distribuidor</h2>
       <div class="viewer">
         <div class="vtabs" role="tablist">
@@ -124,6 +133,7 @@ import stock from '../assets/powerbi/stock.png';
       <h2>Precio claro desde el principio</h2>
       <div class="prices">
         <div class="card featured">
+          <span class="pill">Lo más pedido</span>
           <h3>Panel de control</h3>
           <div class="price">Desde 1.500 € <small>pago único</small></div>
           <ul>
@@ -132,6 +142,7 @@ import stock from '../assets/powerbi/stock.png';
             <li>Se actualiza solo, sin copiar ni pegar</li>
             <li>1 hora de formación</li>
           </ul>
+          <a class="btn primary" href="mailto:dam@alwaysindev.es?subject=Diagn%C3%B3stico%20Power%20BI" data-booking>Reservar diagnóstico gratuito</a>
         </div>
         <div class="card">
           <h3>Mantenimiento</h3>
@@ -167,35 +178,38 @@ import stock from '../assets/powerbi/stock.png';
     </div>
   </section>
 
-  <section class="cta">
+  <section class="cta" id="hablemos">
     <div class="wrap">
-      <p class="eyebrow">Hablemos</p>
-      <h2>¿Vemos tus datos en 30 minutos?</h2>
-      <p class="lead">Sin compromiso. Te digo qué se puede ver, en cuánto tiempo y a qué precio.</p>
-      <a class="btn primary" href="mailto:dam@alwaysindev.es?subject=Diagn%C3%B3stico%20Power%20BI" data-booking>Reservar diagnóstico gratuito</a>
+      <div class="cta-box">
+        <p class="eyebrow">Hablemos</p>
+        <h2>¿Vemos tus datos en 30 minutos?</h2>
+        <p class="lead">Sin compromiso. Te decimos qué se puede ver, en cuánto tiempo y a qué precio.</p>
+        <a class="btn" href="mailto:dam@alwaysindev.es?subject=Diagn%C3%B3stico%20Power%20BI" data-booking>Reservar diagnóstico gratuito</a>
+        <p class="cta-nota">30 minutos · sin compromiso · te respondemos por email</p>
+      </div>
     </div>
   </section>
 
   <!-- 9. Otros servicios -->
-  <section class="alt" id="servicios">
+  <section class="alt otros" id="servicios">
     <div class="wrap">
       <p class="eyebrow">Otros servicios</p>
       <h2>Y si necesitas algo más, también te ayudamos</h2>
-      <p class="lead">Contamos con profesionales de confianza para otras necesidades de tu empresa.</p>
       <div class="cards four">
-        <a class="card" href="/automatizacion/"><span class="icon">⚙️</span><h3>Automatización</h3><p>Que las tareas repetitivas se hagan solas: avisos, informes, copiar datos entre programas.</p></a>
-        <a class="card" href="/ia/"><span class="icon">🤖</span><h3>Inteligencia artificial</h3><p>Asistentes que responden a clientes, leen documentos o te ayudan en el día a día.</p></a>
-        <a class="card" href="/previsiones/"><span class="icon">📈</span><h3>Previsiones</h3><p>Anticipar ventas, pedidos o stock a partir de tu propio histórico.</p></a>
-        <a class="card" href="/seo/"><span class="icon">🔎</span><h3>SEO</h3><p>Que tus clientes te encuentren en Google cuando buscan lo que vendes.</p></a>
-        <a class="card" href="/marketing/"><span class="icon">📣</span><h3>Marketing digital</h3><p>Campañas, redes sociales y email para conseguir más clientes.</p></a>
-        <a class="card" href="/video/"><span class="icon">🎬</span><h3>Contenido audiovisual</h3><p>Vídeos para tu web, redes o YouTube, del guion a la edición.</p></a>
-        <a class="card" href="/web/"><span class="icon">💻</span><h3>Páginas web</h3><p>Webs y páginas de producto claras, rápidas y fáciles de mantener.</p></a>
-        <a class="card" href="/formacion-empresas/"><span class="icon">🎓</span><h3>Formación</h3><p>Cursos prácticos para que tu equipo saque partido a Excel, Power BI y la IA.</p></a>
+        <a class="card" href="/automatizacion/"><span class="icon"><Icon name="settings" /></span><h3>Automatización</h3><p>Que las tareas repetitivas se hagan solas: avisos, informes, copiar datos entre programas.</p></a>
+        <a class="card" href="/ia/"><span class="icon"><Icon name="bot" /></span><h3>Inteligencia artificial</h3><p>Asistentes que responden a clientes, leen documentos o te ayudan en el día a día.</p></a>
+        <a class="card" href="/previsiones/"><span class="icon"><Icon name="trending-up" /></span><h3>Previsiones</h3><p>Anticipar ventas, pedidos o stock a partir de tu propio histórico.</p></a>
+        <a class="card" href="/seo/"><span class="icon"><Icon name="search-check" /></span><h3>SEO</h3><p>Que tus clientes te encuentren en Google cuando buscan lo que vendes.</p></a>
+        <a class="card" href="/marketing/"><span class="icon"><Icon name="megaphone" /></span><h3>Marketing digital</h3><p>Campañas, redes sociales y email para conseguir más clientes.</p></a>
+        <a class="card" href="/video/"><span class="icon"><Icon name="clapperboard" /></span><h3>Contenido audiovisual</h3><p>Vídeos para tu web, redes o YouTube, del guion a la edición.</p></a>
+        <a class="card" href="/web/"><span class="icon"><Icon name="monitor-smartphone" /></span><h3>Páginas web</h3><p>Webs y páginas de producto claras, rápidas y fáciles de mantener.</p></a>
+        <a class="card" href="/formacion-empresas/"><span class="icon"><Icon name="graduation-cap" /></span><h3>Formación</h3><p>Cursos prácticos para que tu equipo saque partido a Excel, Power BI y la IA.</p></a>
       </div>
       <p style="margin-top:28px">¿No encuentras lo que buscas? <a href="mailto:dam@alwaysindev.es?subject=Otros%20servicios">Escríbenos y te contamos</a>.</p>
     </div>
   </section>
 
+  <BarraReserva href="mailto:dam@alwaysindev.es?subject=Diagn%C3%B3stico%20Power%20BI" texto="Reservar diagnóstico gratuito" />
   </div>
 </Base>
 

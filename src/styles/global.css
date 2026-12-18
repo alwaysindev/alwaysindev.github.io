@@ -160,6 +160,30 @@ h3 {
   font-weight: 600;
 }
 
+/* Botón de menú (solo móvil) */
+.nav-toggle {
+  display: none;
+  place-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.2s, opacity 0.2s;
+}
+.site-nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.site-nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+.site-nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* ===== LAYOUT ===== */
 main {
   position: relative;
@@ -596,6 +620,9 @@ a.card:hover {
   gap: 2rem;
   grid-template-columns: 2fr 1fr 1fr;
 }
+.footer-inner.con-servicios {
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
 .footer-inner h2 {
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -646,20 +673,29 @@ a.card:hover {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .nav-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding: 0.7rem 1rem 0.5rem;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0.6rem 1rem;
+  }
+  .nav-toggle {
+    display: inline-grid;
+  }
+  .site-nav nav {
+    display: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .site-nav.open nav {
+    display: block;
   }
   .nav-links {
-    overflow-x: auto;
-    max-width: 100%;
-    padding-bottom: 0.2rem;
-    scrollbar-width: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0 0.5rem;
   }
   .nav-links a {
-    white-space: nowrap;
-    padding: 0.4rem 0.7rem;
+    font-size: 1.1rem;
+    padding: 0.7rem 0.9rem;
   }
   section {
     padding: 3.5rem 1rem;
@@ -667,7 +703,8 @@ a.card:hover {
   .page-head {
     padding: 2.5rem 1rem 1rem;
   }
-  .footer-inner {
+  .footer-inner,
+  .footer-inner.con-servicios {
     grid-template-columns: 1fr;
   }
   .profile {

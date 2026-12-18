@@ -118,6 +118,7 @@ export const BRAND = {
 } as const;
 
 export const NAV = [
+  { href: '/servicios/', label: 'servicios' },
   { href: '/contenido/', label: 'contenido' },
   { href: '/formacion/', label: 'formacion' },
   { href: '/charlas/', label: 'charlas' },
