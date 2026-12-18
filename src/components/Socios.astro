@@ -1,0 +1,54 @@
+---
+// Sección «Quién está detrás» de las landings de servicios: los dos socios de alwaysInDEV.
+// Va dentro de un contenedor .pbi (estilos en src/styles/servicios.css).
+interface Props {
+  titulo: string;
+  /** Párrafos opcionales antes de las fichas (admiten HTML). */
+  intro?: string[];
+  /** Rol y texto de David, por si una landing quiere uno más específico. */
+  davidRol?: string;
+  davidTexto?: string;
+}
+
+const {
+  titulo,
+  intro = [],
+  davidRol = 'Científico y analista de datos',
+  davidTexto = 'Desde 2023 trabaja en consultoría de datos para grandes empresas de energía, consumo, farmacéutica y retail, y desde 2020 ayuda a pequeñas y medianas empresas a medir sus resultados. Tiene cuatro certificaciones oficiales de Microsoft y Databricks.',
+} = Astro.props;
+
+const socios = [
+  { ini: 'DA', nombre: 'David Amorín García', rol: davidRol, texto: davidTexto },
+  {
+    ini: 'AC',
+    nombre: 'Alejandro Cárabe',
+    rol: 'Ingeniero de inteligencia artificial y científico de datos',
+    texto: 'Desde 2023 desarrolla proyectos de inteligencia artificial y análisis de datos para grandes empresas, y es profesor de ciencia de datos e IA en escuelas y programas de formación. Crea los vídeos y contenidos de alwaysInDEV.',
+    enlace: '/sobre-mi/',
+  },
+];
+---
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Quién está detrás</p>
+    <h2>{titulo}</h2>
+    {intro.map((p) => <p class="lead" set:html={p} />)}
+    <div class="cards two socios">
+      {socios.map((s) => (
+        <div class="card">
+          <div class="socio">
+            <div class="avatar">{s.ini}</div>
+            <div>
+              <h3>{s.nombre}</h3>
+              <p class="rol">{s.rol}</p>
+            </div>
+          </div>
+          <p>{s.texto}</p>
+          {s.enlace && <p class="mas"><a href={s.enlace}>Más sobre Alejandro</a></p>}
+        </div>
+      ))}
+    </div>
+    <p class="note">Somos los socios fundadores de <a href="/">alwaysInDEV</a>, un proyecto de divulgación y formación sobre datos e inteligencia artificial.</p>
+  </div>
+</section>

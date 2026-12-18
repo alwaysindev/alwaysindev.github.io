@@ -82,3 +82,11 @@
   .pbi .stats span { font-size: 13px; line-height: 1.4; display: block; }
   .pbi .btn.second { margin: 10px 0 0; }
 }
+
+/* Ficha de los socios (componente Socios.astro) */
+.pbi .socios { margin-top: 28px; }
+.pbi .socios .socio { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.pbi .socios .avatar { width: 64px; height: 64px; border-radius: 16px; font-size: 22px; flex: none; }
+.pbi .socios h3 { margin: 0; }
+.pbi .socios .rol { color: var(--pink-ink); font-size: 14px; font-weight: 600; line-height: 1.4; margin: 4px 0 0; }
+.pbi .socios .mas { margin-top: 12px; font-size: 15px; }
