@@ -1,6 +1,6 @@
 // Contenido de las landings de servicios (/<slug>/). Generado a partir de
 // generar_landings.py; se puede editar aquí directamente.
-// Los textos de `quien.parrafos` admiten HTML (enlaces).
+// Los textos de `quien.intro` admiten HTML (enlaces).
 
 export interface Servicio {
   slug: string; icono: string; corto: string; tarjeta: string;
@@ -12,7 +12,8 @@ export interface Servicio {
   pasos: [string, string][];
   precios: { nombre: string; precio: string; unidad: string; items: string[]; destacado: boolean }[];
   nota: string;
-  quien: { nombre: string; cargo: string; parrafos: string[] };
+  /** Sección «Quién está detrás»: título y párrafos previos a las fichas de los socios (admiten HTML). */
+  quien: { titulo: string; intro: string[] };
   faq: [string, string][];
   cta: [string, string];
 }
@@ -151,12 +152,8 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. Algunas herramientas tienen una cuota propia, que te diremos antes de empezar. El precio exacto se fija por escrito tras la llamada.",
     "quien": {
-      "nombre": "David Amorín García",
-      "cargo": "Científico y analista de datos · Fundador de alwaysInDEV",
-      "parrafos": [
-        "Desde 2023 trabajo en consultoría de datos para grandes empresas de energía, consumo, farmacéutica y retail, y desde 2020 ayudo a pequeñas y medianas empresas a medir sus resultados.",
-        "Tengo cuatro certificaciones oficiales de Microsoft y Databricks y soy cofundador de <a href=\"/\">alwaysInDEV</a>, un proyecto de divulgación y formación sobre datos e inteligencia artificial."
-      ]
+      "titulo": "Dos socios especialistas en datos e inteligencia artificial",
+      "intro": []
     },
     "faq": [
       [
@@ -308,12 +305,8 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. El uso de la inteligencia artificial tiene un coste mensual que suele ser de pocos euros y que te diremos antes de empezar.",
     "quien": {
-      "nombre": "David Amorín García",
-      "cargo": "Científico y analista de datos · Fundador de alwaysInDEV",
-      "parrafos": [
-        "Desde 2023 trabajo en consultoría de datos para grandes empresas de energía, consumo, farmacéutica y retail, y desde 2020 ayudo a pequeñas y medianas empresas a medir sus resultados.",
-        "Tengo cuatro certificaciones oficiales de Microsoft y Databricks y soy cofundador de <a href=\"/\">alwaysInDEV</a>, un proyecto de divulgación y formación sobre datos e inteligencia artificial."
-      ]
+      "titulo": "Dos socios especialistas en datos e inteligencia artificial",
+      "intro": []
     },
     "faq": [
       [
@@ -465,12 +458,8 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. Hace falta al menos un año de histórico de ventas; mejor dos o tres. El precio exacto se fija por escrito tras la llamada.",
     "quien": {
-      "nombre": "David Amorín García",
-      "cargo": "Científico y analista de datos · Fundador de alwaysInDEV",
-      "parrafos": [
-        "Desde 2023 trabajo en consultoría de datos para grandes empresas de energía, consumo, farmacéutica y retail, y desde 2020 ayudo a pequeñas y medianas empresas a medir sus resultados.",
-        "Tengo cuatro certificaciones oficiales de Microsoft y Databricks y soy cofundador de <a href=\"/\">alwaysInDEV</a>, un proyecto de divulgación y formación sobre datos e inteligencia artificial."
-      ]
+      "titulo": "Dos socios especialistas en datos e inteligencia artificial",
+      "intro": []
     },
     "faq": [
       [
@@ -622,10 +611,9 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. Los resultados en Google se notan a partir del tercer o cuarto mes; te lo decimos claro desde el principio.",
     "quien": {
-      "nombre": "Un solo interlocutor, especialistas en cada tarea",
-      "cargo": "Coordinado por David Amorín García · Posicionamiento en Google",
-      "parrafos": [
-        "En alwaysInDEV trabajamos con profesionales de posicionamiento en Google que seleccionamos y coordinamos nosotros. Tú hablas siempre con la misma persona, que se encarga de que se cumpla lo acordado.",
+      "titulo": "Un solo interlocutor, especialistas en cada tarea",
+      "intro": [
+        "En alwaysInDEV trabajamos con profesionales de posicionamiento en Google que seleccionamos y coordinamos nosotros. Tú hablas siempre con uno de nosotros dos, que se encarga de que se cumpla lo acordado.",
         "Antes de empezar te enseñamos los resultados que se pueden esperar, y cada mes ves en un informe sencillo si se están cumpliendo."
       ]
     },
@@ -779,10 +767,9 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. El dinero que se invierte en anuncios va aparte y lo pagas directamente a Google, Meta o LinkedIn; tú decides cuánto.",
     "quien": {
-      "nombre": "Un solo interlocutor, especialistas en cada tarea",
-      "cargo": "Coordinado por David Amorín García · Marketing digital",
-      "parrafos": [
-        "En alwaysInDEV trabajamos con profesionales de marketing digital que seleccionamos y coordinamos nosotros. Tú hablas siempre con la misma persona, que se encarga de que se cumpla lo acordado.",
+      "titulo": "Un solo interlocutor, especialistas en cada tarea",
+      "intro": [
+        "En alwaysInDEV trabajamos con profesionales de marketing digital que seleccionamos y coordinamos nosotros. Tú hablas siempre con uno de nosotros dos, que se encarga de que se cumpla lo acordado.",
         "Nos fijamos en lo que importa a una empresa: cuántos contactos y clientes llegan y cuánto cuestan, y lo medimos con el mismo rigor con el que trabajamos los datos."
       ]
     },
@@ -936,10 +923,9 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. Los desplazamientos, si hacen falta, se presupuestan aparte. El precio exacto se fija por escrito tras la llamada.",
     "quien": {
-      "nombre": "Un solo interlocutor, especialistas en cada tarea",
-      "cargo": "Coordinado por David Amorín García · Contenido audiovisual",
-      "parrafos": [
-        "En alwaysInDEV trabajamos con profesionales de contenido audiovisual que seleccionamos y coordinamos nosotros. Tú hablas siempre con la misma persona, que se encarga de que se cumpla lo acordado.",
+      "titulo": "Un solo interlocutor, especialistas en cada tarea",
+      "intro": [
+        "En alwaysInDEV trabajamos con profesionales de contenido audiovisual que seleccionamos y coordinamos nosotros. Tú hablas siempre con uno de nosotros dos, que se encarga de que se cumpla lo acordado.",
         "Sabemos lo que cuesta hacer buen vídeo porque lo hacemos cada semana: alwaysInDEV nació como canal de YouTube sobre datos e inteligencia artificial y hoy lo siguen miles de personas."
       ]
     },
@@ -1093,10 +1079,9 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. El dominio y el alojamiento tienen un coste propio, normalmente bajo, que te diremos antes de empezar.",
     "quien": {
-      "nombre": "Un solo interlocutor, especialistas en cada tarea",
-      "cargo": "Coordinado por David Amorín García · Diseño y desarrollo web",
-      "parrafos": [
-        "En alwaysInDEV trabajamos con profesionales de diseño y desarrollo web que seleccionamos y coordinamos nosotros. Tú hablas siempre con la misma persona, que se encarga de que se cumpla lo acordado.",
+      "titulo": "Un solo interlocutor, especialistas en cada tarea",
+      "intro": [
+        "En alwaysInDEV trabajamos con profesionales de diseño y desarrollo web que seleccionamos y coordinamos nosotros. Tú hablas siempre con uno de nosotros dos, que se encarga de que se cumpla lo acordado.",
         "Antes de construir nada te enseñamos el diseño y lo ajustamos contigo, para que la web final sea exactamente la que esperabas."
       ]
     },
@@ -1250,12 +1235,9 @@ export const SERVICIOS: Servicio[] = [
     ],
     "nota": "Precios sin IVA. Los desplazamientos, si hacen falta, se presupuestan aparte. En muchos casos se puede bonificar con el crédito de formación de la empresa (FUNDAE).",
     "quien": {
-      "nombre": "David Amorín García",
-      "cargo": "Científico y analista de datos · Formador en datos e IA",
-      "parrafos": [
-        "Desde 2023 trabajo en consultoría de datos para grandes empresas de energía, consumo, farmacéutica y retail, y desde 2020 ayudo a pequeñas y medianas empresas a medir sus resultados.",
-        "Tengo cuatro certificaciones oficiales de Microsoft y Databricks y soy cofundador de <a href=\"/\">alwaysInDEV</a>, un proyecto de divulgación y formación sobre datos e inteligencia artificial.",
-        "Explico estas herramientas cada día a directivos que no son técnicos, y en alwaysInDEV llevamos años enseñando datos e inteligencia artificial a miles de personas."
+      "titulo": "Dos socios especialistas en datos e inteligencia artificial",
+      "intro": [
+        "Explicamos estas herramientas cada día a personas que no son técnicas, en empresas, escuelas y en el canal de YouTube de alwaysInDEV."
       ]
     },
     "faq": [
